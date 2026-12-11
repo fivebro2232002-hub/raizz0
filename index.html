@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raizz 0 — TNHB காலை டெலிவரி</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Warm cream ground with crisp dark ink for comfortable home shopping */
+    body {
+      font-family: 'Noto Sans Tamil', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFDF9;
+      color: #1F1A24;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Clean print styling for UNPAID order slip */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #receipt-print-area,
+      #receipt-print-area * {
+        visibility: visible !important;
+      }
+      #receipt-print-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 78mm !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 4mm !important;
+        background: #ffffff !important;
+        color: #1F1A24 !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#FFFDF9] text-[#1F1A24] min-h-screen pb-28">
+
+  <!-- =====================================================================
+       TOP HEADER: SEARCH BAR FIRST, THEN RAIZZ 0 LOGO & TEST MODE CONTROLS
+       ===================================================================== -->
+  <header id="top" class="sticky top-0 z-30 bg-[#FFFDF9]/95 backdrop-blur-xs border-b border-[#F2E3EC] shadow-2xs">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 space-y-3">
+      <!-- 1. Search Bar (Tamil & English) -->
+      <div class="relative">
+        <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[#9D3B67]" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+        </span>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="தமிழ் அல்லது English-ல் தேடவும் (எ.கா: பால், தக்காளி, Onion, Soap)..."
+          aria-label="பொருட்களைத் தேடுங்கள்"
+          class="w-full bg-white text-[#1F1A24] placeholder:text-[#8E7E94] text-sm sm:text-base font-medium pl-11 pr-10 py-2.5 rounded-2xl border border-[#EBD5E2] focus:outline-none focus:border-[#C84B7A] focus:ring-2 focus:ring-[#F9E3EE] transition"
+        />
+        <button
+          type="button"
+          id="clear-search-btn"
+          aria-label="தேடலை அழி"
+          class="hidden absolute inset-y-0 right-2.5 my-auto w-8 h-8 rounded-full text-[#7A5C70] hover:text-[#1F1A24] hover:bg-[#FCEEF4] text-xs font-bold flex items-center justify-center transition"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- 2. Raizz 0 Brand Logo + Window Pill + Test Mode Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <a href="#top" id="brand-logo-link" class="inline-flex items-center gap-2.5 focus:outline-none py-0.5" aria-label="Raizz 0 முகப்பு">
+          <img
+            id="brand-logo-img"
+            src="logo.png"
+            alt="Raizz 0 Logo"
+            class="hidden h-11 w-auto object-contain"
+          />
+          <div id="brand-logo-fallback" class="inline-flex flex-col select-none leading-none">
+            <svg
+              class="h-11 sm:h-12 w-auto text-[#111111]"
+              viewBox="0 0 245 92"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Raizz 0"
+            >
+              <!-- Black-and-white vegetable line art above Raizz -->
+              <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#FFFDF9">
+                <path d="M36 16c-1.5-4.5-4.5-7-7.5-7.5 1.5 3.5 2 6 1.5 8.5" />
+                <path d="M38 15.5c.5-5 2.5-8 5.5-9-1 3.5-1 6-.5 8.5" />
+                <path d="M40.5 16c2.5-3.5 5.5-4.5 8-4-2 2.5-3.5 4-4.5 5.5" />
+                <path d="M31 18.5c-3 5.5-8.5 15.5-11 21-1.2 2.6.8 5 3.4 3.8 5.5-2.5 15.5-8 21-11 2.4-1.3 2.5-4.8.3-7.4L38.4 18.2c-2.6-2.2-6.1-2.1-7.4.3z" />
+                <path d="M27.5 25l3.2 2.8" />
+                <path d="M32.5 20.5l3 2.6" />
+                <path d="M23.5 31.5l2.5 2.2" />
+
+                <path d="M56 12.5c1.5-2.5 3-3.5 4.5-3.5-.5 2-1.5 3.5-2.5 4.2 1.8-.5 3.8-.5 5.5.3-1.5 1-3 1.5-4.5 1.5 1.5.8 2.5 2 3 3.3-1.8-.5-3-1.3-4-2.2-.8 1.2-2 2-3.5 2.3.5-1.6 1.2-2.8 2.2-3.6-1.5 0-2.8-.5-4-1.3 1.2-.5 2.3-.7 3.3-.5z" />
+                <path d="M56.5 16.5c-6.5.2-11.5 5.2-11.5 11.8 0 6.8 4.8 12.2 10.2 12.2 1.8 0 3.2-.6 4.3-1.4 1.1.8 2.5 1.4 4.3 1.4 5.4 0 10.2-5.4 10.2-12.2 0-6.6-5-11.6-11.5-11.8-2.1-.1-3.9.4-6.2.2z" />
+              </g>
+
+              <!-- Bold black 'Raizz' -->
+              <text
+                x="14"
+                y="77"
+                fill="#111111"
+                font-family="Inter, 'Noto Sans Tamil', sans-serif"
+                font-size="44"
+                font-weight="800"
+                letter-spacing="-1.2"
+              >Raizz</text>
+
+              <!-- Bold black '0' containing '5' -->
+              <g transform="translate(157, 36)">
+                <ellipse
+                  cx="22"
+                  cy="26"
+                  rx="18.5"
+                  ry="22.5"
+                  stroke="#111111"
+                  stroke-width="10.5"
+                  fill="#FFFDF9"
+                />
+                <text
+                  x="22"
+                  y="32"
+                  text-anchor="middle"
+                  fill="#111111"
+                  font-family="Inter, sans-serif"
+                  font-size="16"
+                  font-weight="800"
+                >5</text>
+              </g>
+            </svg>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <span
+            id="header-window-badge"
+            class="text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full border border-[#B8DEC9] bg-[#EBF8F1] text-[#1E6343] shrink-0"
+          >
+            டெஸ்ட் மோட் (திறப்பு)
+          </span>
+
+          <button
+            type="button"
+            id="toggle-test-mode-btn"
+            class="text-[11px] sm:text-xs font-extrabold px-3 py-1.5 rounded-full border border-[#2A7B5B] bg-[#EBF8F1] hover:bg-[#D8F2E4] text-[#1C6145] transition shrink-0"
+          >
+            டெஸ்ட் மோட்: ON
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       COMPACT FLOATING ORDER PILL (BOTTOM-RIGHT, NON-BLOCKING)
+       ===================================================================== -->
+  <button
+    type="button"
+    id="floating-order-btn"
+    aria-label="ஆர்டர் சுருக்கம் திற"
+    class="fixed right-3 sm:right-5 bottom-5 z-30 rounded-2xl border-2 border-[#A63A68] bg-gradient-to-r from-[#B83B6D] to-[#7D469E] hover:from-[#A3305F] hover:to-[#6B3989] text-white px-3.5 py-2.5 shadow-lg flex items-center gap-2.5 transition"
+  >
+    <span class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-[#FFF7E6] text-[#7D244B] text-xs font-extrabold">
+      <span id="floating-item-count">0</span>
+    </span>
+    <span class="text-left leading-tight">
+      <span class="block text-xs font-extrabold">ஆர்டர்</span>
+      <span class="block text-[10px] font-semibold text-[#FCE8F2]">₹<span id="floating-total-amount">0</span> • UNPAID</span>
+    </span>
+  </button>
+
+  <!-- =====================================================================
+       MAIN CONTENT: DELIVERY SCHEDULE, CATEGORY TABS & 100 ITEMS
+       ===================================================================== -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 space-y-6">
+
+    <!-- Operational Window & Cut-Off Status Card -->
+    <section
+      id="window-status-card"
+      class="rounded-2xl border border-[#F2D5E4] bg-gradient-to-r from-[#FFF5F9] via-[#FFF9EE] to-[#F3FBF7] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs"
+    >
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-[#FCE4EE] text-[#A43463] flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </span>
+          <p id="window-status-title" class="text-xs sm:text-sm font-extrabold text-[#1F1A24]">
+            TNHB கோவை காலை டெலிவரி (3:00 AM – 6:00 AM)
+          </p>
+        </div>
+        <p id="window-status-desc" class="text-xs text-[#594A5E]">
+          ஆர்டர் &amp; எடிட்: மதியம் 12:00 PM – நள்ளிரவு 12:00 AM • கட்-ஆஃப்: நள்ளிரவு 12:00 AM – மதியம் 12:00 PM.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        id="edit-placed-order-btn"
+        class="hidden self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl border border-[#B83B6D] bg-white hover:bg-[#FCEAF2] text-[#8E2452] text-xs font-bold transition"
+      >
+        ஆர்டரை மாற்று (12:00 AM வரை)
+      </button>
+    </section>
+
+    <!-- 9 Category Filter Tabs -->
+    <div id="category-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="பொருட்கள் வகைகள்"></div>
+
+    <!-- Filter Count & Reset -->
+    <div class="flex items-center justify-between text-xs sm:text-sm text-[#635369] border-b border-[#F2E3EC] pb-2.5">
+      <span id="product-count-label" class="font-semibold">மொத்தம் 100 பொருட்கள்</span>
+      <button
+        type="button"
+        id="reset-filters-btn"
+        class="hidden font-bold text-[#A43463] underline underline-offset-4 hover:text-[#7A2147]"
+      >
+        வடிகட்டலை நீக்கு
+      </button>
+    </div>
+
+    <!-- Empty Filter State -->
+    <div id="empty-catalog-state" class="hidden rounded-2xl border border-[#F2D5E4] bg-[#FFF8FB] p-8 text-center space-y-3">
+      <p class="text-sm sm:text-base font-bold text-[#1F1A24]">பொருந்தும் பொருட்கள் எதுவும் கிடைக்கவில்லை</p>
+      <p class="text-xs sm:text-sm text-[#635369]">வேறு தமிழ் அல்லது ஆங்கிலச் சொல்லில் தேடிப் பார்க்கவும்.</p>
+      <button
+        type="button"
+        id="empty-reset-btn"
+        class="px-4 py-2.5 rounded-xl bg-[#B83B6D] text-white text-xs sm:text-sm font-bold hover:bg-[#9E2E5C] transition"
+      >
+        அனைத்து 100 பொருட்களையும் காட்டு
+      </button>
+    </div>
+
+    <!-- Catalog List Grouped by Category (Items 1 to 100) -->
+    <section id="catalog-container" aria-label="100 பொருட்கள் பட்டியல்" class="space-y-8"></section>
+  </main>
+
+  <!-- =====================================================================
+       SIDE ORDER SUMMARY DRAWER & RECEIPT MODAL (STRICTLY UNPAID)
+       ===================================================================== -->
+  <div
+    id="order-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="order-modal-heading"
+    class="hidden fixed inset-0 z-50 bg-[#2A1829]/35 backdrop-blur-2xs flex justify-end"
+  >
+    <div class="w-full max-w-md bg-[#FFFDF9] h-full overflow-y-auto border-l border-[#F0D9E6] shadow-2xl flex flex-col justify-between">
+      <div>
+        <div class="sticky top-0 z-10 bg-gradient-to-r from-[#FFF3F8] to-[#F5FBF7] px-5 py-4 border-b border-[#F0D9E6] flex items-center justify-between gap-3 no-print">
+          <div>
+            <h2 id="order-modal-heading" class="text-base sm:text-lg font-extrabold text-[#1F1A24]">
+              Raizz 0 — ஆர்டர் சுருக்கம்
+            </h2>
+            <p id="modal-subtitle" class="text-xs text-[#635369]">
+              Payment Status: UNPAID • 12:00 PM – 12:00 AM
+            </p>
+          </div>
+          <button
+            type="button"
+            id="close-modal-btn"
+            aria-label="மூடு"
+            class="w-9 h-9 rounded-full border border-[#E5C6D7] bg-white hover:bg-[#FCEAF2] text-[#1F1A24] font-bold text-sm flex items-center justify-center transition"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="p-5 space-y-5">
+          <!-- Inline Feedback Banner -->
+          <div id="modal-feedback" role="alert" class="hidden rounded-xl border px-4 py-3 text-xs sm:text-sm font-bold no-print"></div>
+
+          <!-- Cut-Off Lock Notice -->
+          <div id="modal-cutoff-banner" class="hidden rounded-xl border border-[#E6B8CE] bg-[#FFF0F6] px-4 py-3 text-xs font-semibold text-[#8A224F] no-print">
+            இப்போது கட்-ஆஃப் நேரம் (12:00 AM – 12:00 PM). சோதனை செய்ய மேலே "டெஸ்ட் மோட்" ஆன் செய்யவும் அல்லது மதியம் 12:00 PM வரை காத்திருக்கவும்.
+          </div>
+
+          <!-- Customer Name & TNHB Address Form -->
+          <div class="space-y-3 rounded-2xl border border-[#F0DCE8] bg-[#FFF8FB] p-4 no-print">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#9B3460]">
+              டெலிவரி முகவரி (TNHB கோவை • 3:00 AM – 6:00 AM)
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="input-name" class="block text-xs font-bold text-[#1F1A24] mb-1">
+                  பெயர் (Name) *
+                </label>
+                <input
+                  type="text"
+                  id="input-name"
+                  placeholder="உங்கள் பெயர்"
+                  class="w-full rounded-xl border border-[#E5C8D8] bg-white px-3 py-2 text-sm font-medium text-[#1F1A24] focus:outline-none focus:border-[#B83B6D]"
+                />
+              </div>
+
+              <div>
+                <label for="input-phone" class="block text-xs font-bold text-[#1F1A24] mb-1">
+                  மொபைல் எண் (Mobile)
+                </label>
+                <input
+                  type="tel"
+                  id="input-phone"
+                  inputmode="numeric"
+                  maxlength="10"
+                  placeholder="10 இலக்க எண்"
+                  class="w-full rounded-xl border border-[#E5C8D8] bg-white px-3 py-2 text-sm font-medium text-[#1F1A24] focus:outline-none focus:border-[#B83B6D]"
+                />
+              </div>
+
+              <div>
+                <label for="input-block" class="block text-xs font-bold text-[#1F1A24] mb-1">
+                  பிளாக் / பிரிவு (Block)
+                </label>
+                <input
+                  type="text"
+                  id="input-block"
+                  placeholder="எ.கா: Block A"
+                  class="w-full rounded-xl border border-[#E5C8D8] bg-white px-3 py-2 text-sm font-medium text-[#1F1A24] focus:outline-none focus:border-[#B83B6D]"
+                />
+              </div>
+
+              <div>
+                <label for="input-flat" class="block text-xs font-bold text-[#1F1A24] mb-1">
+                  வீட்டு / பிளாட் எண் (House / Flat No) *
+                </label>
+                <input
+                  type="text"
+                  id="input-flat"
+                  placeholder="எ.கா: 108"
+                  class="w-full rounded-xl border border-[#E5C8D8] bg-white px-3 py-2 text-sm font-medium text-[#1F1A24] focus:outline-none focus:border-[#B83B6D]"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Printable Order Summary (Strictly UNPAID) -->
+          <div id="receipt-print-area" class="rounded-2xl border border-dashed border-[#B83B6D] bg-white p-4 text-xs text-[#1F1A24]">
+            <div class="text-center border-b border-dashed border-[#EAD5E1] pb-2.5">
+              <p class="text-base font-extrabold tracking-tight text-[#8E2452]">Raizz 0</p>
+              <p class="text-[11px] text-[#635369]">TNHB கோவை காலை டெலிவரி • 3:00 AM – 6:00 AM</p>
+              <div class="mt-1.5 flex items-center justify-between text-[11px] font-mono text-[#4A3B4F]">
+                <span>ID: <strong id="receipt-order-id">--</strong></span>
+                <span id="receipt-timestamp">--</span>
+              </div>
+            </div>
+
+            <div class="py-2.5 border-b border-dashed border-[#EAD5E1] text-xs space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span><strong>வீட்டு / பிளாட் எண்:</strong> <span id="receipt-address">--</span></span>
+                <span class="px-2 py-0.5 border border-[#A43463] bg-[#FFF0F6] text-[#8E2452] rounded-sm text-[11px] font-extrabold tracking-wide">
+                  UNPAID
+                </span>
+              </div>
+              <p><strong>பெயர்:</strong> <span id="receipt-resident">--</span></p>
+              <p><strong>Payment Status:</strong> <span class="font-extrabold text-[#8E2452]">UNPAID</span></p>
+            </div>
+
+            <div id="receipt-items-container" class="py-2.5 border-b border-dashed border-[#EAD5E1] divide-y divide-[#F7ECF2]"></div>
+
+            <div class="pt-3 flex items-center justify-between">
+              <span class="text-sm font-bold text-[#1F1A24]">மொத்தத் தொகை (UNPAID)</span>
+              <span class="text-lg font-extrabold text-[#8E2452]">₹<span id="receipt-total-amount">0</span></span>
+            </div>
+            <p class="text-center text-[11px] text-[#635369] mt-2">
+              இரவு 12:00 AM வரை மாற்றலாம் • நிலுவை: UNPAID
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer Actions -->
+      <div class="p-5 border-t border-[#F0D9E6] bg-[#FFFDF9] space-y-3 no-print">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            id="submit-whatsapp-btn"
+            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#B83B6D] to-[#7D469E] hover:from-[#A3305F] hover:to-[#6B3989] disabled:bg-[#E5E5E5] disabled:text-[#737373] text-white text-xs sm:text-sm font-bold transition"
+          >
+            WhatsApp-ல் அனுப்பு
+          </button>
+
+          <button
+            type="button"
+            id="print-bill-btn"
+            class="w-full py-3 px-4 rounded-xl border border-[#B83B6D] bg-[#FFF8FB] hover:bg-[#FCEAF2] text-[#8E2452] text-xs sm:text-sm font-bold transition"
+          >
+            பில் பிரிண்ட் எடு
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between text-xs">
+          <button
+            type="button"
+            id="clear-cart-btn"
+            class="font-bold text-[#635369] hover:text-[#1F1A24] underline underline-offset-4"
+          >
+            தேர்ந்தெடுத்தவற்றை நீக்கு
+          </button>
+          <span class="font-extrabold text-[#8E2452]">Payment Status: UNPAID</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC (SELF-CONTAINED WITH SAFE FALLBACKS & MIXED PACKS)
+       ===================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      const CONFIG = {
+        SELLER_WHATSAPP_NUMBER: "919025170843",
+        GOOGLE_SHEET_SYNC_URL: "",
+        STORAGE_KEY_PLACED_ORDER: "raizz0_tnhb_placed_order_v3",
+        TEST_MODE_DEFAULT: true
+      };
+
+      const CATEGORIES = [
+        { id: "all", label: "அனைத்தும் (All 100)", pillActive: "bg-[#B83B6D] text-white border-[#B83B6D]", pillIdle: "bg-[#FFF5F9] text-[#8E2452] border-[#F0CEDE] hover:border-[#B83B6D]" },
+        { id: "dairy_breakfast", label: "பால், முட்டை & காலை உணவு (1–10)", pillActive: "bg-[#2A7B5B] text-white border-[#2A7B5B]", pillIdle: "bg-[#EFFBF5] text-[#1F6348] border-[#C7EAD9] hover:border-[#2A7B5B]" },
+        { id: "vegetables", label: "அன்றாடக் காய்கறிகள் & கீரைகள் (11–30)", pillActive: "bg-[#2E7D4F] text-white border-[#2E7D4F]", pillIdle: "bg-[#F1FBF4] text-[#22633D] border-[#CBEBD6] hover:border-[#2E7D4F]" },
+        { id: "fruits", label: "பழங்கள் (31–36)", pillActive: "bg-[#C95A2B] text-white border-[#C95A2B]", pillIdle: "bg-[#FFF5EE] text-[#9E421B] border-[#F5D4BE] hover:border-[#C95A2B]" },
+        { id: "grains_flour", label: "அரிசி, மாவு & தானியங்கள் (37–46)", pillActive: "bg-[#9A6318] text-white border-[#9A6318]", pillIdle: "bg-[#FFF9EB] text-[#7A4D0F] border-[#F2DEB8] hover:border-[#9A6318]" },
+        { id: "pulses_dal", label: "பருப்பு வகைகள் (47–54)", pillActive: "bg-[#B36B19] text-white border-[#B36B19]", pillIdle: "bg-[#FFF7EC] text-[#8A500E] border-[#F4D9B6] hover:border-[#B36B19]" },
+        { id: "oil_sweet_bev", label: "எண்ணெய், சர்க்கரை & பானங்கள் (55–64)", pillActive: "bg-[#7D469E] text-white border-[#7D469E]", pillIdle: "bg-[#F8F2FC] text-[#5E307A] border-[#E1CEF0] hover:border-[#7D469E]" },
+        { id: "spices_masala", label: "மசாலா & தாளிப்பு (65–78)", pillActive: "bg-[#B8364A] text-white border-[#B8364A]", pillIdle: "bg-[#FFF2F4] text-[#8F2435] border-[#F5CBD2] hover:border-[#B8364A]" },
+        { id: "pooja_items", label: "பூஜைப் பொருட்கள் (79–86)", pillActive: "bg-[#8F428A] text-white border-[#8F428A]", pillIdle: "bg-[#FDF2FC] text-[#6E2E6A] border-[#EBCBE9] hover:border-[#8F428A]" },
+        { id: "home_cleaning", label: "வீட்டு உபயோகம் & சுத்தம் (87–100)", pillActive: "bg-[#2C6B8A] text-white border-[#2C6B8A]", pillIdle: "bg-[#EFF8FC] text-[#1E516B] border-[#C6E3F0] hover:border-[#2C6B8A]" }
+      ];
+
+      const CATEGORY_THEME = {
+        dairy_breakfast: { iconBg: "bg-[#EAF9F1] border-[#C3E9D5] text-[#1F694B]", ring: "border-[#8BD1AE] bg-[#F6FCF9]" },
+        vegetables: { iconBg: "bg-[#EDF9F0] border-[#C4EBD0] text-[#22693E]", ring: "border-[#8FD4A3] bg-[#F7FCF8]" },
+        fruits: { iconBg: "bg-[#FFF2E8] border-[#F7D0B5] text-[#A3441B]", ring: "border-[#F0B48C] bg-[#FFF9F5]" },
+        grains_flour: { iconBg: "bg-[#FFF7E6] border-[#F3DCAC] text-[#7D4F10]", ring: "border-[#E3C17B] bg-[#FFFCF4]" },
+        pulses_dal: { iconBg: "bg-[#FFF4E6] border-[#F5D6AE] text-[#8C520E]", ring: "border-[#E6BC85] bg-[#FFFAF4]" },
+        oil_sweet_bev: { iconBg: "bg-[#F6EEFC] border-[#DEC6F2] text-[#623280]", ring: "border-[#C69EE6] bg-[#FCF9FE]" },
+        spices_masala: { iconBg: "bg-[#FFEEF1] border-[#F6C6CE] text-[#942537]", ring: "border-[#E89AA7] bg-[#FFF8F9]" },
+        pooja_items: { iconBg: "bg-[#FCEFFA] border-[#EBC6E9] text-[#72306E]", ring: "border-[#D89ED5] bg-[#FEF8FE]" },
+        home_cleaning: { iconBg: "bg-[#EBF6FB] border-[#C1E0EF] text-[#1F536E]", ring: "border-[#94C9E3] bg-[#F6FBFD]" }
+      };
+
+      const LOOSE_PRESETS = [
+        { qty: 100, label: "100g" },
+        { qty: 250, label: "250g" },
+        { qty: 500, label: "500g" },
+        { qty: 1000, label: "1kg" },
+        { qty: 2000, label: "2kg" },
+        { qty: 5000, label: "5kg" }
+      ];
+
+      const MILK_PRESETS = [
+        { qty: 250, label: "250 ml" },
+        { qty: 500, label: "500 ml" },
+        { qty: 1000, label: "1 L" }
+      ];
+
+      const LIQUID_PRESETS = [
+        { qty: 250, label: "250 ml" },
+        { qty: 500, label: "500 ml" },
+        { qty: 1000, label: "1 L" },
+        { qty: 2000, label: "2 L" }
+      ];
+
+      const PACK_GRAM_PRESETS = [
+        { qty: 200, label: "200 g" },
+        { qty: 500, label: "500 g" },
+        { qty: 1000, label: "1 kg" }
+      ];
+
+      const EGG_PRESETS = [
+        { qty: 1, label: "1 முட்டை" },
+        { qty: 6, label: "6 (அரை டஜன்)" },
+        { qty: 12, label: "12 (1 டஜன்)" },
+        { qty: 30, label: "30 (1 ட்ரே)" }
+      ];
+
+      const UNIT_PC_PRESETS = [
+        { qty: 1, label: "1 எண்ணம்" },
+        { qty: 2, label: "2 எண்ணம்" },
+        { qty: 5, label: "5 எண்ணம்" }
+      ];
+
+      const PRODUCTS = [
+        // 1. பால், முட்டை & காலை உணவு (1 – 10)
+        { id: 1, name: "பால்", en: "Milk - Aavin / Private Milk", category: "dairy_breakfast", mode: "milk_l", rate: 48, rateBase: 1000, rateUnitLabel: "1 L", step: 500, defaultAdd: 500, icon: "milk" },
+        { id: 2, name: "தயிர்", en: "Curd", category: "dairy_breakfast", mode: "pack_g", rate: 35, rateBase: 500, rateUnitLabel: "500 g", step: 500, defaultAdd: 500, icon: "curd" },
+        { id: 3, name: "மோர்", en: "Buttermilk", category: "dairy_breakfast", mode: "liquid_ml_l", rate: 15, rateBase: 500, rateUnitLabel: "500 ml", step: 250, defaultAdd: 500, icon: "buttermilk" },
+        { id: 4, name: "வெண்ணெய் / நெய்", en: "Butter / Ghee", category: "dairy_breakfast", mode: "pack_g", rate: 140, rateBase: 200, rateUnitLabel: "200 g", step: 200, defaultAdd: 200, icon: "ghee" },
+        { id: 5, name: "பன்னீர்", en: "Paneer", category: "dairy_breakfast", mode: "pack_g", rate: 90, rateBase: 200, rateUnitLabel: "200 g", step: 200, defaultAdd: 200, icon: "paneer" },
+        { id: 6, name: "நாட்டுக்கோழி / பிராய்லர் முட்டை", en: "Country / Broiler Eggs", category: "dairy_breakfast", mode: "egg_pcs", rate: 7, rateBase: 1, rateUnitLabel: "1 முட்டை", step: 1, defaultAdd: 6, icon: "egg" },
+        { id: 7, name: "இட்லி / தோசை மாவு", en: "Idli / Dosa Batter", category: "dairy_breakfast", mode: "pack_g", rate: 60, rateBase: 1000, rateUnitLabel: "1 kg", step: 1000, defaultAdd: 1000, icon: "batter" },
+        { id: 8, name: "பிரெட்", en: "Bread - Milk / Wheat", category: "dairy_breakfast", mode: "unit_pc", rate: 40, rateBase: 1, rateUnitLabel: "1 பாக்கெட்", step: 1, defaultAdd: 1, icon: "bread" },
+        { id: 9, name: "பன் / ரஸ்க்", en: "Bun / Rusk", category: "dairy_breakfast", mode: "unit_pc", rate: 30, rateBase: 1, rateUnitLabel: "1 பாக்கெட்", step: 1, defaultAdd: 1, icon: "bun" },
+        { id: 10, name: "தேங்காய்", en: "Coconut - Whole Coconut", category: "dairy_breakfast", mode: "unit_pc", rate: 32, rateBase: 1, rateUnitLabel: "1 தேங்காய்", step: 1, defaultAdd: 1, icon: "coconut" },
+
+        // 2. அன்றாடக் காய்கறிகள் & கீரைகள் (11 – 30)
+        { id: 11, name: "தக்காளி", en: "Tomato", category: "vegetables", mode: "loose_100g", rate: 4, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "tomato" },
+        { id: 12, name: "பெரிய வெங்காயம்", en: "Big Onion", category: "vegetables", mode: "loose_100g", rate: 5, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "onion" },
+        { id: 13, name: "சின்ன வெங்காயம்", en: "Small Onion / Shallots", category: "vegetables", mode: "loose_100g", rate: 7, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "shallot" },
+        { id: 14, name: "உருளைக்கிழங்கு", en: "Potato", category: "vegetables", mode: "loose_100g", rate: 5, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "potato" },
+        { id: 15, name: "கேரட்", en: "Carrot", category: "vegetables", mode: "loose_100g", rate: 6, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "carrot" },
+        { id: 16, name: "பீன்ஸ்", en: "Beans", category: "vegetables", mode: "loose_100g", rate: 7, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "beans" },
+        { id: 17, name: "கத்தரிக்காய்", en: "Brinjal / Eggplant", category: "vegetables", mode: "loose_100g", rate: 5, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "brinjal" },
+        { id: 18, name: "வெண்டைக்காய்", en: "Ladies Finger / Okra", category: "vegetables", mode: "loose_100g", rate: 5, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "okra" },
+        { id: 19, name: "முருங்கைக்காய்", en: "Drumstick", category: "vegetables", mode: "loose_100g", rate: 8, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "drumstick" },
+        { id: 20, name: "பூசணிக்காய் / பரங்கிக்காய்", en: "Pumpkin", category: "vegetables", mode: "loose_100g", rate: 4, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "pumpkin" },
+        { id: 21, name: "புடலங்காய் / பீர்க்கங்காய்", en: "Snake / Ridge Gourd", category: "vegetables", mode: "loose_100g", rate: 5, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "gourd" },
+        { id: 22, name: "சுரைக்காய் / சௌசௌ", en: "Bottle Gourd / Chow Chow", category: "vegetables", mode: "loose_100g", rate: 4, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "chowchow" },
+        { id: 23, name: "முட்டைக்கோஸ் / காலிஃபிளவர்", en: "Cabbage / Cauliflower", category: "vegetables", mode: "loose_100g", rate: 5, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "cauliflower" },
+        { id: 24, name: "குடைமிளகாய்", en: "Capsicum", category: "vegetables", mode: "loose_100g", rate: 9, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "capsicum" },
+        { id: 25, name: "பச்சை மிளகாய்", en: "Green Chilli", category: "vegetables", mode: "loose_100g", rate: 8, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "chilli" },
+        { id: 26, name: "இஞ்சி", en: "Ginger", category: "vegetables", mode: "loose_100g", rate: 14, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "ginger" },
+        { id: 27, name: "பூண்டு", en: "Garlic", category: "vegetables", mode: "loose_100g", rate: 22, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "garlic" },
+        { id: 28, name: "எலுமிச்சை", en: "Lemon", category: "vegetables", mode: "loose_100g", rate: 10, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "lemon" },
+        { id: 29, name: "கொத்தமல்லி & கறிவேப்பிலை", en: "Coriander & Curry Leaves", category: "vegetables", mode: "loose_100g", rate: 6, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "herbs" },
+        { id: 30, name: "அன்றாடக் கீரை வகைகள்", en: "Daily Greens - Arai / Siru / Murungai", category: "vegetables", mode: "unit_pc", rate: 15, rateBase: 1, rateUnitLabel: "1 கட்டு", step: 1, defaultAdd: 1, icon: "greens" },
+
+        // 3. பழங்கள் (31 – 36)
+        { id: 31, name: "வாழைப்பழம்", en: "Banana - Yelakki / Poovan / Rasthali", category: "fruits", mode: "loose_100g", rate: 8, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "banana" },
+        { id: 32, name: "ஆப்பிள்", en: "Apple", category: "fruits", mode: "loose_100g", rate: 22, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "apple" },
+        { id: 33, name: "ஆரஞ்சு / சாத்துக்குடி", en: "Orange / Sweet Lime", category: "fruits", mode: "loose_100g", rate: 12, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "orange" },
+        { id: 34, name: "மாதுளை", en: "Pomegranate", category: "fruits", mode: "loose_100g", rate: 24, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "pomegranate" },
+        { id: 35, name: "கொய்யா / பப்பாளி", en: "Guava / Papaya", category: "fruits", mode: "loose_100g", rate: 7, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "guava" },
+        { id: 36, name: "திராட்சை / தர்பூசணி", en: "Grapes / Watermelon - Seasonal Fruit", category: "fruits", mode: "loose_100g", rate: 9, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "grapes" },
+
+        // 4. அரிசி, மாவு & தானியங்கள் (37 – 46)
+        { id: 37, name: "சாப்பாட்டு அரிசி", en: "Meals Rice - Ponni / Boiled Rice", category: "grains_flour", mode: "loose_100g", rate: 6, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "rice" },
+        { id: 38, name: "இட்லி அரிசி", en: "Idli Rice", category: "grains_flour", mode: "loose_100g", rate: 6, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "idli_rice" },
+        { id: 39, name: "பச்சரிசி / பாஸ்மதி அரிசி", en: "Raw / Basmati Rice", category: "grains_flour", mode: "loose_100g", rate: 9, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "basmati" },
+        { id: 40, name: "கோதுமை மாவு", en: "Wheat Flour / Atta", category: "grains_flour", mode: "loose_100g", rate: 6, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "flour" },
+        { id: 41, name: "ரவை", en: "Rava / Sooji", category: "grains_flour", mode: "loose_100g", rate: 7, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "rava" },
+        { id: 42, name: "அரிசி மாவு", en: "Rice Flour", category: "grains_flour", mode: "loose_100g", rate: 7, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "rice_flour" },
+        { id: 43, name: "கடலை மாவு", en: "Besan Flour", category: "grains_flour", mode: "loose_100g", rate: 11, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "besan" },
+        { id: 44, name: "மைதா மாவு", en: "Maida", category: "grains_flour", mode: "loose_100g", rate: 6, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "maida" },
+        { id: 45, name: "சேமியா", en: "Semiya / Vermicelli", category: "grains_flour", mode: "loose_100g", rate: 9, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "semiya" },
+        { id: 46, name: "அவல் / பொரி", en: "Poha / Puffed Rice", category: "grains_flour", mode: "loose_100g", rate: 8, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "poha" },
+
+        // 5. பருப்பு வகைகள் (47 – 54)
+        { id: 47, name: "துவரம் பருப்பு", en: "Toor Dal", category: "pulses_dal", mode: "loose_100g", rate: 16, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "dal" },
+        { id: 48, name: "உளுத்தம் பருப்பு", en: "Urad Dal", category: "pulses_dal", mode: "loose_100g", rate: 15, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "urad" },
+        { id: 49, name: "பாசிப் பருப்பு", en: "Moong Dal", category: "pulses_dal", mode: "loose_100g", rate: 14, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "moong" },
+        { id: 50, name: "கடலைப் பருப்பு", en: "Chana Dal", category: "pulses_dal", mode: "loose_100g", rate: 12, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "chana_dal" },
+        { id: 51, name: "பொட்டுக்கடலை", en: "Roasted Gram", category: "pulses_dal", mode: "loose_100g", rate: 13, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "roasted_gram" },
+        { id: 52, name: "வேர்க்கடலை", en: "Groundnut / Peanuts", category: "pulses_dal", mode: "loose_100g", rate: 15, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "peanut" },
+        { id: 53, name: "கொண்டைக்கடலை", en: "White / Black Chana", category: "pulses_dal", mode: "loose_100g", rate: 13, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "chickpea" },
+        { id: 54, name: "பச்சைப் பட்டாணி / தட்டைப்பயறு", en: "Green Peas / Cowpea", category: "pulses_dal", mode: "loose_100g", rate: 14, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "peas" },
+
+        // 6. சமையல் எண்ணெய், சர்க்கரை & பானங்கள் (55 – 64)
+        { id: 55, name: "சமையல் எண்ணெய்", en: "Cooking Oil - Sunflower / Refined", category: "oil_sweet_bev", mode: "liquid_ml_l", rate: 140, rateBase: 1000, rateUnitLabel: "1 L", step: 500, defaultAdd: 500, icon: "oil" },
+        { id: 56, name: "நல்லெண்ணெய்", en: "Gingelly Oil", category: "oil_sweet_bev", mode: "liquid_ml_l", rate: 340, rateBase: 1000, rateUnitLabel: "1 L", step: 500, defaultAdd: 500, icon: "gingelly_oil" },
+        { id: 57, name: "தேங்காய் எண்ணெய் - சமையல்", en: "Cooking Coconut Oil", category: "oil_sweet_bev", mode: "liquid_ml_l", rate: 220, rateBase: 1000, rateUnitLabel: "1 L", step: 500, defaultAdd: 500, icon: "coconut_oil" },
+        { id: 58, name: "கடலை எண்ணெய்", en: "Groundnut Oil", category: "oil_sweet_bev", mode: "liquid_ml_l", rate: 200, rateBase: 1000, rateUnitLabel: "1 L", step: 500, defaultAdd: 500, icon: "groundnut_oil" },
+        { id: 59, name: "வெள்ளை சர்க்கரை", en: "Sugar", category: "oil_sweet_bev", mode: "loose_100g", rate: 5, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "sugar" },
+        { id: 60, name: "நாட்டுச் சர்க்கரை / வெல்லம்", en: "Jaggery / Brown Sugar", category: "oil_sweet_bev", mode: "loose_100g", rate: 8, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "jaggery" },
+        { id: 61, name: "டீத்தூள்", en: "Tea Powder", category: "oil_sweet_bev", mode: "loose_100g", rate: 38, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "tea" },
+        { id: 62, name: "காபி பவுடர்", en: "Coffee Powder", category: "oil_sweet_bev", mode: "loose_100g", rate: 55, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "coffee" },
+        { id: 63, name: "ஹார்லிக்ஸ் / பூஸ்ட்", en: "Health Drinks", category: "oil_sweet_bev", mode: "unit_pc", rate: 220, rateBase: 1, rateUnitLabel: "1 பாக்கெட்/ஜாடி", step: 1, defaultAdd: 1, icon: "drink" },
+        { id: 64, name: "பிஸ்கட் & ரஸ்க் பாக்கெட்டுகள்", en: "Biscuits", category: "oil_sweet_bev", mode: "unit_pc", rate: 25, rateBase: 1, rateUnitLabel: "1 பாக்கெட்", step: 1, defaultAdd: 1, icon: "biscuit" },
+
+        // 7. மசாலா & தாளிப்புப் பொருட்கள் (65 – 78)
+        { id: 65, name: "கல் உப்பு & தூள் உப்பு", en: "Crystal & Powder Salt", category: "spices_masala", mode: "loose_100g", rate: 3, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "salt" },
+        { id: 66, name: "புளி", en: "Tamarind", category: "spices_masala", mode: "loose_100g", rate: 18, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "tamarind" },
+        { id: 67, name: "கடுகு & உளுந்து", en: "Mustard Seeds", category: "spices_masala", mode: "loose_100g", rate: 14, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "mustard" },
+        { id: 68, name: "சீரகம்", en: "Cumin Seeds", category: "spices_masala", mode: "loose_100g", rate: 34, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "cumin" },
+        { id: 69, name: "மிளகு", en: "Black Pepper", category: "spices_masala", mode: "loose_100g", rate: 68, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "pepper" },
+        { id: 70, name: "வெந்தயம்", en: "Fenugreek", category: "spices_masala", mode: "loose_100g", rate: 14, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "fenugreek" },
+        { id: 71, name: "சோம்பு", en: "Fennel Seeds", category: "spices_masala", mode: "loose_100g", rate: 28, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "fennel" },
+        { id: 72, name: "காய்ந்த மிளகாய்", en: "Dry Red Chilli", category: "spices_masala", mode: "loose_100g", rate: 24, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "red_chilli" },
+        { id: 73, name: "மஞ்சள் தூள்", en: "Turmeric Powder", category: "spices_masala", mode: "loose_100g", rate: 22, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "turmeric" },
+        { id: 74, name: "மிளகாய்த் தூள்", en: "Chilli Powder", category: "spices_masala", mode: "loose_100g", rate: 28, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "chilli_powder" },
+        { id: 75, name: "மல்லித் தூள்", en: "Coriander Powder", category: "spices_masala", mode: "loose_100g", rate: 20, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "coriander_powder" },
+        { id: 76, name: "சாம்பார் & ரசம் பொடி", en: "Sambar & Rasam Powder", category: "spices_masala", mode: "loose_100g", rate: 32, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "sambar_powder" },
+        { id: 77, name: "கரம் மசாலா / சிக்கன் மசாலா", en: "Garam / Curry Masala", category: "spices_masala", mode: "loose_100g", rate: 36, rateBase: 100, rateUnitLabel: "100g", step: 100, defaultAdd: 100, icon: "masala" },
+        { id: 78, name: "பெருங்காயம் & அப்பளம்", en: "Hing & Appalam", category: "spices_masala", mode: "unit_pc", rate: 45, rateBase: 1, rateUnitLabel: "1 பாக்கெட்", step: 1, defaultAdd: 1, icon: "hing" },
+
+        // 8. பூஜைப் பொருட்கள் (79 – 86)
+        { id: 79, name: "ஊதுபத்தி", en: "Agarbatti / Incense Sticks", category: "pooja_items", mode: "unit_pc", rate: 30, rateBase: 1, rateUnitLabel: "1 பாக்கெட்", step: 1, defaultAdd: 1, icon: "agarbatti" },
+        { id: 80, name: "கற்பூரம்", en: "Camphor", category: "pooja_items", mode: "unit_pc", rate: 25, rateBase: 1, rateUnitLabel: "1 பாக்கெட்", step: 1, defaultAdd: 1, icon: "camphor" },
+        { id: 81, name: "சாம்பிராணி", en: "Sambrani Cups / Powder", category: "pooja_items", mode: "unit_pc", rate: 40, rateBase: 1, rateUnitLabel: "1 பாக்கெட்", step: 1, defaultAdd: 1, icon: "sambrani" },
+        { id: 82, name: "தீப எண்ணெய்", en: "Lamp Oil - Gingelly / Iluppai", category: "pooja_items", mode: "liquid_ml_l", rate: 110, rateBase: 500, rateUnitLabel: "500 ml", step: 250, defaultAdd: 500, icon: "lamp_oil" },
+        { id: 83, name: "பஞ்சு திரி", en: "Cotton Wicks", category: "pooja_items", mode: "unit_pc", rate: 15, rateBase: 1, rateUnitLabel: "1 பாக்கெட்", step: 1, defaultAdd: 1, icon: "wick" },
+        { id: 84, name: "மஞ்சள் & குங்குமம்", en: "Turmeric & Kumkum", category: "pooja_items", mode: "unit_pc", rate: 20, rateBase: 1, rateUnitLabel: "1 செட்", step: 1, defaultAdd: 1, icon: "kumkum" },
+        { id: 85, name: "சந்தனம் & விபூதி", en: "Sandalwood Paste & Vibhuti", category: "pooja_items", mode: "unit_pc", rate: 25, rateBase: 1, rateUnitLabel: "1 செட்", step: 1, defaultAdd: 1, icon: "sandal" },
+        { id: 86, name: "தீப்பெட்டி & பூஜை பூக்கள்", en: "Matchbox & Loose Flowers", category: "pooja_items", mode: "unit_pc", rate: 20, rateBase: 1, rateUnitLabel: "1 செட்", step: 1, defaultAdd: 1, icon: "flower" },
+
+        // 9. வீட்டு உபயோகம் & சுத்தம் செய்யும் பொருட்கள் (87 – 100)
+        { id: 87, name: "குளியல் சோப்பு", en: "Bathing Soap", category: "home_cleaning", mode: "unit_pc", rate: 45, rateBase: 1, rateUnitLabel: "1 சோப்பு", step: 1, defaultAdd: 1, icon: "soap" },
+        { id: 88, name: "ஷாம்பு", en: "Shampoo - Bottle / Sachet", category: "home_cleaning", mode: "unit_pc", rate: 95, rateBase: 1, rateUnitLabel: "1 பாட்டில்/பேக்", step: 1, defaultAdd: 1, icon: "shampoo" },
+        { id: 89, name: "டூத் பேஸ்ட் & பிரஷ்", en: "Toothpaste & Toothbrush", category: "home_cleaning", mode: "unit_pc", rate: 75, rateBase: 1, rateUnitLabel: "1 எண்ணம்", step: 1, defaultAdd: 1, icon: "toothpaste" },
+        { id: 90, name: "தலைக்குத் தேய்க்கும் தேங்காய் எண்ணெய்", en: "Hair Coconut Oil", category: "home_cleaning", mode: "liquid_ml_l", rate: 120, rateBase: 500, rateUnitLabel: "500 ml", step: 250, defaultAdd: 500, icon: "hair_oil" },
+        { id: 91, name: "துணி துவைக்கும் சோப்பு", en: "Detergent Bar", category: "home_cleaning", mode: "unit_pc", rate: 25, rateBase: 1, rateUnitLabel: "1 சோப்பு", step: 1, defaultAdd: 1, icon: "detergent_bar" },
+        { id: 92, name: "துணி துவைக்கும் பவுடர் / லிக்விட்", en: "Washing Powder / Liquid", category: "home_cleaning", mode: "unit_pc", rate: 110, rateBase: 1, rateUnitLabel: "1 பாக்கெட்/பாட்டில்", step: 1, defaultAdd: 1, icon: "washing_powder" },
+        { id: 93, name: "பாத்திரம் கழுவும் பார் / லிக்விட்", en: "Dishwash Bar / Liquid", category: "home_cleaning", mode: "unit_pc", rate: 55, rateBase: 1, rateUnitLabel: "1 எண்ணம்", step: 1, defaultAdd: 1, icon: "dishwash" },
+        { id: 94, name: "பாத்திரம் தேய்க்கும் நார் / ஸ்டீல் ஸ்க்ரப்பர்", en: "Scrubber", category: "home_cleaning", mode: "unit_pc", rate: 20, rateBase: 1, rateUnitLabel: "1 எண்ணம்", step: 1, defaultAdd: 1, icon: "scrubber" },
+        { id: 95, name: "தரை துடைக்கும் லிக்விட்", en: "Floor Cleaner - Lysol / Phenyl", category: "home_cleaning", mode: "liquid_ml_l", rate: 115, rateBase: 1000, rateUnitLabel: "1 L", step: 500, defaultAdd: 1000, icon: "floor_cleaner" },
+        { id: 96, name: "டாய்லெட் கிளீனர்", en: "Toilet Cleaner - Harpic", category: "home_cleaning", mode: "unit_pc", rate: 95, rateBase: 1, rateUnitLabel: "1 பாட்டில்", step: 1, defaultAdd: 1, icon: "toilet_cleaner" },
+        { id: 97, name: "கொசு விரட்டி", en: "Mosquito Coil / Liquid Refill", category: "home_cleaning", mode: "unit_pc", rate: 75, rateBase: 1, rateUnitLabel: "1 ரீஃபில்/பேக்", step: 1, defaultAdd: 1, icon: "mosquito" },
+        { id: 98, name: "குப்பைப் பைகள்", en: "Garbage Bags", category: "home_cleaning", mode: "unit_pc", rate: 60, rateBase: 1, rateUnitLabel: "1 ரோல்", step: 1, defaultAdd: 1, icon: "garbage_bag" },
+        { id: 99, name: "துடைப்பம் / மாப்", en: "Broom / Mop", category: "home_cleaning", mode: "unit_pc", rate: 140, rateBase: 1, rateUnitLabel: "1 எண்ணம்", step: 1, defaultAdd: 1, icon: "broom" },
+        { id: 100, name: "பேட்டரி / மெழுகுவர்த்தி / பல்பொருள்", en: "AA/AAA Battery, Candle, Tissue", category: "home_cleaning", mode: "unit_pc", rate: 40, rateBase: 1, rateUnitLabel: "1 பேக்", step: 1, defaultAdd: 1, icon: "battery" }
+      ];
+
+      const ITEM_SVGS = {
+        milk: `<path d="M9 3h6v3l2 3v11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9l2-3V3z"/><path d="M7 13h10"/>`,
+        curd: `<path d="M5 9h14l-1.5 10a2 2 0 0 1-2 1.7H8.5a2 2 0 0 1-2-1.7L5 9z"/><path d="M4 9h16"/>`,
+        buttermilk: `<path d="M8 4h8l-1 4 2 11a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 7 19l2-11-1-4z"/>`,
+        ghee: `<path d="M6 10h12v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9z"/><path d="M5 7h14v3H5z"/>`,
+        paneer: `<path d="M4 15l8-8 8 4-8 8-8-4z"/><path d="M4 15v3l8 3 8-3v-3"/>`,
+        egg: `<path d="M12 3c-4.5 0-7.5 5.8-7.5 10.5a7.5 7.5 0 0 0 15 0C19.5 8.8 16.5 3 12 3z"/>`,
+        batter: `<path d="M6 8h12v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8z"/><path d="M5 8V5h14v3"/>`,
+        bread: `<path d="M6 10a4 4 0 0 1 1.5-5.5 7.5 7.5 0 0 1 9 0A4 4 0 0 1 18 10v9a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-9z"/>`,
+        bun: `<path d="M4 15a8 8 0 0 1 16 0c0 2-1.5 3.5-3.5 3.5h-9C5.5 18.5 4 17 4 15z"/>`,
+        coconut: `<circle cx="12" cy="12" r="8.5"/><circle cx="10" cy="10" r="1"/><circle cx="14" cy="10" r="1"/>`,
+        tomato: `<circle cx="12" cy="13" r="7.5"/><path d="M12 5.5V3"/>`,
+        onion: `<path d="M12 4.5C7.5 8.5 5.5 11.5 5.5 14.5a6.5 6.5 0 0 0 13 0c0-3-2-6-6.5-10z"/><path d="M12 4.5V2.5"/>`,
+        shallot: `<path d="M12 6c-3.2 3-4.5 5.2-4.5 7.5a4.5 4.5 0 0 0 9 0c0-2.3-1.3-4.5-4.5-7.5z"/>`,
+        potato: `<ellipse cx="12" cy="12.5" rx="7" ry="6"/><circle cx="10" cy="11" r="0.8"/>`,
+        carrot: `<path d="M17.5 6.5L6 18.5c-1 1-2.5.3-2-1L15 5c1-1 3.5 0.5 2.5 1.5z"/><path d="M16.5 7.5l3-3"/>`,
+        beans: `<path d="M5 17C8 7 16 5 19 8c1.5 1.5-2 8-14 9z"/>`,
+        brinjal: `<path d="M16 5c2.5 2.5 2.5 8-1.5 12-4 4-9.5 4-11.5 2-1.5-1.5 1-6 5-10 2.5-2.5 6-5.5 8-4z"/>`,
+        okra: `<path d="M4 17l13-11 2.5 2.5L8.5 19.5 4 17z"/>`,
+        drumstick: `<path d="M3 19l15-13"/><path d="M16 5l4 1-1 4"/>`,
+        pumpkin: `<ellipse cx="12" cy="13" rx="8.5" ry="6.5"/><ellipse cx="12" cy="13" rx="4" ry="6.5"/>`,
+        gourd: `<path d="M6 18c-2-2 1-6.5 5-10.5S18 3 20 5s-1 6.5-5 10.5S8 20 6 18z"/>`,
+        chowchow: `<path d="M12 4c-4.5 2.5-6.5 6.5-6.5 10.5 0 3.2 2.8 5.5 6.5 5.5s6.5-2.3 6.5-5.5C18.5 10.5 16.5 6.5 12 4z"/>`,
+        cauliflower: `<path d="M7 14a4.5 4.5 0 0 1 1-8.8A5 5 0 0 1 16 5.2a4.5 4.5 0 0 1 1 8.8"/><path d="M9 14l3 6 3-6"/>`,
+        capsicum: `<path d="M7 8h10a3 3 0 0 1 3 3v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-5a3 3 0 0 1 3-3z"/><path d="M12 8V4.5"/>`,
+        chilli: `<path d="M18 5c1.5 1.5.5 6.5-3.5 10.5S6.5 20.5 4.5 19c-1-1 1.5-4.5 5-8 3.5-3.5 7-7 8.5-6z"/>`,
+        ginger: `<path d="M5 14c0-2.5 2-4 4.5-4H11V7.5a2.5 2.5 0 0 1 5 0V11h2.5a2.5 2.5 0 0 1 0 5H15v2.5a2.5 2.5 0 0 1-5 0V16H7.5A2.5 2.5 0 0 1 5 14z"/>`,
+        garlic: `<path d="M12 4.5c-3 3.5-6.5 6.5-6.5 10.5a6.5 6.5 0 0 0 13 0c0-4-3.5-7-6.5-10.5z"/><path d="M12 5v14.5"/>`,
+        lemon: `<ellipse cx="12" cy="12" rx="7.5" ry="5.5" transform="rotate(-25 12 12)"/>`,
+        herbs: `<path d="M12 20V8"/><path d="M12 13c-3-2-5.5-1.5-6.5 1 2.5 1 4.5.5 6.5-1z"/><path d="M12 11c3-2 5.5-1.5 6.5 1-2.5 1-4.5.5-6.5-1z"/>`,
+        greens: `<path d="M11 20A7.5 7.5 0 0 1 9.5 5.5C15.5 4.5 17.5 4 19.5 2c1 2.2 2 4.5 2 8.5 0 5.5-5 9.5-10.5 9.5z"/>`,
+        banana: `<path d="M5 17c5.5 1 11.5-3.5 14-11.5.5-1.5 2-1 1.5.5-2.5 9.5-9.5 14.5-16 13z"/>`,
+        apple: `<path d="M12 7c-2.5-1.5-6.5-.5-7 3.5-.5 4.5 2.5 9.5 5 9.5 1.2 0 1.5-.6 2-.6s.8.6 2 .6c2.5 0 5.5-5 5-9.5-.5-4-4.5-5-7-3.5z"/><path d="M12 7V4"/>`,
+        orange: `<circle cx="12" cy="13" r="7.5"/><path d="M12 5.5V3"/>`,
+        pomegranate: `<circle cx="12" cy="13" r="7.5"/><path d="M9.5 6L10.5 4 12 5.2 13.5 4l1 2"/>`,
+        guava: `<ellipse cx="12" cy="12.5" rx="7" ry="8"/>`,
+        grapes: `<circle cx="9.5" cy="10" r="2.2"/><circle cx="14.5" cy="10" r="2.2"/><circle cx="12" cy="13.5" r="2.2"/><circle cx="12" cy="17" r="2.2"/>`,
+        rice: `<path d="M12 3c-3.5 4-4.5 8-3 12 1.5-3 3-5 3-12z"/><path d="M12 3c3.5 4 4.5 8 3 12-1.5-3-3-5-3-12z"/><path d="M6 19h12"/>`,
+        idli_rice: `<ellipse cx="9" cy="14" rx="3.5" ry="2"/><ellipse cx="15" cy="12" rx="3.5" ry="2"/>`,
+        basmati: `<path d="M7 18L17 5"/><path d="M10 19L19 8"/>`,
+        flour: `<path d="M6 7h12l1.5 13h-15L6 7z"/><path d="M8.5 7a3.5 3.5 0 0 1 7 0"/>`,
+        rava: `<circle cx="9" cy="10" r="1.3"/><circle cx="14" cy="10" r="1.3"/><circle cx="11.5" cy="15" r="1.3"/>`,
+        rice_flour: `<path d="M5 18h14"/><path d="M7 18c0-5 2.2-8 5-8s5 3 5 8"/>`,
+        besan: `<path d="M6 9h12v10a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V9z"/><path d="M9 6h6v3H9z"/>`,
+        maida: `<path d="M5 17c1.5-5 4-8 7-8s5.5 3 7 8"/><path d="M4 19h16"/>`,
+        semiya: `<path d="M5 10c3 2 11 2 14 0"/><path d="M5 15c3 2 11 2 14 0"/>`,
+        poha: `<ellipse cx="12" cy="12" rx="8" ry="5"/>`,
+        dal: `<ellipse cx="10" cy="11" rx="3" ry="2"/><ellipse cx="14.5" cy="14" rx="3" ry="2"/>`,
+        urad: `<circle cx="9.5" cy="11" r="2.8"/><circle cx="14.5" cy="13.5" r="2.8"/>`,
+        moong: `<ellipse cx="10" cy="11" rx="3" ry="1.8"/><ellipse cx="14.5" cy="14" rx="3" ry="1.8"/>`,
+        chana_dal: `<circle cx="10" cy="11.5" r="2.8"/><circle cx="14.5" cy="14" r="2.5"/>`,
+        roasted_gram: `<circle cx="9.5" cy="12" r="2.5"/><circle cx="14.5" cy="12" r="2.5"/>`,
+        peanut: `<path d="M7 8c2-1.5 4 0 4 2s1 3.5 3 3.5 3 2 1.5 4-4 1.5-4-1.5-1-3.5-3-3.5-3-2-1.5-4z"/>`,
+        chickpea: `<circle cx="10" cy="11" r="3"/><circle cx="14.5" cy="14.5" r="2.8"/>`,
+        peas: `<path d="M5 13c3-5 11-5 14 0-3 5-11 5-14 0z"/><circle cx="12" cy="13" r="1.6"/>`,
+        oil: `<path d="M10 3h4v3l2.5 3.5V20a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V9.5L10 6V3z"/>`,
+        gingelly_oil: `<path d="M9 4h6v2.5l2 3V19.5a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9.5l2-3V4z"/>`,
+        coconut_oil: `<path d="M9 4h6v2.5l2 3V19.5a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9.5l2-3V4z"/><path d="M9.5 14.5h5"/>`,
+        groundnut_oil: `<path d="M9 4h6v2.5l2 3V19.5a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9.5l2-3V4z"/><path d="M12 12v5"/>`,
+        sugar: `<path d="M5 17l4-8 4 8H5z"/><path d="M11 17l3.5-6 3.5 6H11z"/>`,
+        jaggery: `<path d="M5 15l7-8 7 8-7 5-7-5z"/>`,
+        tea: `<path d="M5 10h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-6z"/><path d="M16 11h2.5a2 2 0 0 1 0 4H16"/>`,
+        coffee: `<path d="M5 10h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-6z"/><path d="M4 21h13"/>`,
+        drink: `<path d="M7 6h10l-1 14H8L7 6z"/><path d="M6 6h12"/>`,
+        biscuit: `<rect x="5" y="6" width="14" height="12" rx="3"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="12" r="1"/>`,
+        salt: `<path d="M7 10h10l1.5 10h-13L7 10z"/><path d="M9 7h6v3H9z"/>`,
+        tamarind: `<path d="M5 14c0-3 3-5 6.5-4S18 11 19 14c1 3-2 5-6 4-3.5-.8-8 1-8-4z"/>`,
+        mustard: `<circle cx="9" cy="10" r="1.6"/><circle cx="14" cy="10" r="1.6"/><circle cx="11.5" cy="15" r="1.6"/>`,
+        cumin: `<path d="M6 16L17 6"/><path d="M9 18L19 9"/>`,
+        pepper: `<circle cx="9.5" cy="10" r="2.5"/><circle cx="14.5" cy="14" r="2.5"/>`,
+        fenugreek: `<path d="M6 15l5-8 3 4 4-5"/>`,
+        fennel: `<path d="M12 20V5"/><path d="M12 13l-4-3"/><path d="M12 10l4-3"/>`,
+        red_chilli: `<path d="M18 5c1.5 1.5.5 6.5-3.5 10.5S6.5 20.5 4.5 19c-1-1 1.5-4.5 5-8 3.5-3.5 7-7 8.5-6z"/>`,
+        turmeric: `<path d="M5 13c0-2 2-3 4-3h2V8a2 2 0 0 1 4 0v2h2a2 2 0 0 1 0 4h-2v2a2 2 0 0 1-4 0v-2H9c-2 0-4-1-4-3z"/>`,
+        chilli_powder: `<path d="M6 19l6-12 6 12H6z"/>`,
+        coriander_powder: `<circle cx="12" cy="13" r="6.5"/><path d="M12 6.5V4"/>`,
+        sambar_powder: `<path d="M5 18h14"/><path d="M6 18c0-5 2.5-8 6-8s6 3 6 8"/>`,
+        masala: `<path d="M7 9h10l1 10H6L7 9z"/><path d="M9 6h6v3H9z"/>`,
+        hing: `<circle cx="12" cy="13" r="6.5"/>`,
+        agarbatti: `<path d="M5 19L17 7"/><path d="M17 7c1-2 2-3 2-4.5"/>`,
+        camphor: `<path d="M6 16l6-10 6 10-6 3-6-3z"/>`,
+        sambrani: `<path d="M6 12h12l-1.5 7h-9L6 12z"/><path d="M10 8c0-1.5 1-2 1-3.5"/>`,
+        lamp_oil: `<path d="M4 13h16c0 4-3.5 6.5-8 6.5S4 17 4 13z"/><path d="M12 13V8"/>`,
+        wick: `<path d="M8 19c1-5 3-10 4-14 1 4 3 9 4 14"/><path d="M6 19h12"/>`,
+        kumkum: `<circle cx="9.5" cy="13" r="4.5"/><circle cx="14.5" cy="13" r="4.5"/>`,
+        sandal: `<path d="M5 16l10-10 4 4-10 10-4-4z"/>`,
+        flower: `<circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="7.5" r="2"/><circle cx="12" cy="16.5" r="2"/><circle cx="7.5" cy="12" r="2"/><circle cx="16.5" cy="12" r="2"/>`,
+        soap: `<rect x="4.5" y="7" width="15" height="10" rx="3.5"/>`,
+        shampoo: `<path d="M9 5h6v3l2 2.5V20a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9.5L9 8V5z"/>`,
+        toothpaste: `<path d="M4 12l11-6 4 4-11 6-4-4z"/>`,
+        hair_oil: `<path d="M9.5 4h5v3l2 2.5V19.5a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V9.5l2-2.5V4z"/>`,
+        detergent_bar: `<rect x="4" y="8" width="16" height="8" rx="2"/>`,
+        washing_powder: `<path d="M6 7h12l1 13H5L6 7z"/><path d="M9 4h6v3H9z"/>`,
+        dishwash: `<rect x="5" y="8" width="14" height="10" rx="2.5"/>`,
+        scrubber: `<rect x="5" y="7" width="14" height="10" rx="3"/><path d="M7 9l10 6"/>`,
+        floor_cleaner: `<path d="M9 4h6v3l2 3v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10l2-3V4z"/>`,
+        toilet_cleaner: `<path d="M9 4h6v3l2 3v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10l2-3V4z"/>`,
+        mosquito: `<circle cx="12" cy="12" r="7.5"/><path d="M12 12c0-2 2-3.5 3.5-2"/>`,
+        garbage_bag: `<path d="M7 8h10l1.5 12h-13L7 8z"/><path d="M9.5 8L12 5l2.5 3"/>`,
+        broom: `<path d="M18 4L10 12"/><path d="M10 12l-5 4 3 3 4-5z"/>`,
+        battery: `<rect x="5" y="7" width="13" height="10" rx="2"/><path d="M18 10h2v4h-2"/>`
+      };
+
+      const cartQty = {};
+      let activeCategory = "all";
+      let searchTerm = "";
+      let isTestMode = Boolean(CONFIG.TEST_MODE_DEFAULT);
+      let placedOrderRecord = loadPlacedOrder();
+      let activeOrderId = placedOrderRecord ? placedOrderRecord.orderId : generateOrderId();
+      let isEditingPlacedOrder = false;
+
+      const brandLogoImg = document.getElementById("brand-logo-img");
+      const brandLogoFallback = document.getElementById("brand-logo-fallback");
+      const searchInput = document.getElementById("search-input");
+      const clearSearchBtn = document.getElementById("clear-search-btn");
+      const categoryBar = document.getElementById("category-bar");
+      const productCountLabel = document.getElementById("product-count-label");
+      const resetFiltersBtn = document.getElementById("reset-filters-btn");
+      const emptyCatalogState = document.getElementById("empty-catalog-state");
+      const emptyResetBtn = document.getElementById("empty-reset-btn");
+      const catalogContainer = document.getElementById("catalog-container");
+
+      const headerWindowBadge = document.getElementById("header-window-badge");
+      const toggleTestModeBtn = document.getElementById("toggle-test-mode-btn");
+      const windowStatusTitle = document.getElementById("window-status-title");
+      const windowStatusDesc = document.getElementById("window-status-desc");
+      const editPlacedOrderBtn = document.getElementById("edit-placed-order-btn");
+
+      const floatingOrderBtn = document.getElementById("floating-order-btn");
+      const floatingItemCount = document.getElementById("floating-item-count");
+      const floatingTotalAmount = document.getElementById("floating-total-amount");
+
+      const orderModal = document.getElementById("order-modal");
+      const closeModalBtn = document.getElementById("close-modal-btn");
+      const modalSubtitle = document.getElementById("modal-subtitle");
+      const modalFeedback = document.getElementById("modal-feedback");
+      const modalCutoffBanner = document.getElementById("modal-cutoff-banner");
+      const inputName = document.getElementById("input-name");
+      const inputPhone = document.getElementById("input-phone");
+      const inputBlock = document.getElementById("input-block");
+      const inputFlat = document.getElementById("input-flat");
+
+      const receiptOrderId = document.getElementById("receipt-order-id");
+      const receiptTimestamp = document.getElementById("receipt-timestamp");
+      const receiptAddress = document.getElementById("receipt-address");
+      const receiptResident = document.getElementById("receipt-resident");
+      const receiptItemsContainer = document.getElementById("receipt-items-container");
+      const receiptTotalAmount = document.getElementById("receipt-total-amount");
+
+      const submitWhatsappBtn = document.getElementById("submit-whatsapp-btn");
+      const printBillBtn = document.getElementById("print-bill-btn");
+      const clearCartBtn = document.getElementById("clear-cart-btn");
+
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (_err) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function generateOrderId() {
+        const rand = Math.floor(1000 + Math.random() * 9000);
+        return `RZ0-${rand}`;
+      }
+
+      // Order & Edit window: 12:00 PM to 12:00 AM; Cut-off: 12:00 AM to 12:00 PM
+      function getScheduleInfo(now = new Date()) {
+        const hour = now.getHours();
+        const isNormalOpenWindow = hour >= 12 && hour < 24;
+        const effectiveDate = new Date(now);
+        if (hour < 12) {
+          effectiveDate.setDate(effectiveDate.getDate() - 1);
+        }
+        const cycleKey = `${effectiveDate.getFullYear()}-${String(effectiveDate.getMonth() + 1).padStart(2, "0")}-${String(effectiveDate.getDate()).padStart(2, "0")}`;
+        return {
+          isNormalOpenWindow,
+          isEffectiveOpen: isNormalOpenWindow || isTestMode,
+          cycleKey
+        };
+      }
+
+      function loadPlacedOrder() {
+        try {
+          const raw = safeGetStorage(CONFIG.STORAGE_KEY_PLACED_ORDER);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          const { cycleKey } = getScheduleInfo();
+          if (!parsed || parsed.cycleKey !== cycleKey) return null;
+          return parsed;
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      function savePlacedOrder(record) {
+        safeSetStorage(CONFIG.STORAGE_KEY_PLACED_ORDER, JSON.stringify(record));
+        placedOrderRecord = record;
+      }
+
+      function getPresetsForProduct(item) {
+        if (item.mode === "loose_100g") return LOOSE_PRESETS;
+        if (item.mode === "milk_l") return MILK_PRESETS;
+        if (item.mode === "liquid_ml_l") return LIQUID_PRESETS;
+        if (item.mode === "pack_g") return PACK_GRAM_PRESETS;
+        if (item.mode === "egg_pcs") return EGG_PRESETS;
+        return UNIT_PC_PRESETS;
+      }
+
+      function supportsMixedPacks(item) {
+        return item.mode === "milk_l" || item.mode === "liquid_ml_l" || item.mode === "pack_g";
+      }
+
+      function normalizePackMap(item, rawVal) {
+        const presets = getPresetsForProduct(item);
+        const fallbackSize = presets[0] ? presets[0].qty : item.defaultAdd;
+        const map = {};
+
+        if (rawVal && typeof rawVal === "object" && !Array.isArray(rawVal)) {
+          for (const [sizeKey, countVal] of Object.entries(rawVal)) {
+            const sizeNum = Number(sizeKey);
+            const cnt = Math.max(0, Math.min(200, Math.round(Number(countVal) || 0)));
+            if (sizeNum > 0 && cnt > 0) {
+              map[sizeNum] = cnt;
+            }
+          }
+          return map;
+        }
+
+        const totalQty = Math.max(0, Math.round(Number(rawVal) || 0));
+        if (totalQty > 0) {
+          map[fallbackSize] = Math.max(1, Math.round(totalQty / fallbackSize));
+        }
+        return map;
+      }
+
+      function formatSinglePackSize(item, sizeQty) {
+        const q = Number(sizeQty) || 0;
+        if (item.mode === "pack_g") {
+          return q >= 1000 ? `${(q / 1000).toString().replace(/\.?0+$/, "")} kg` : `${q} g`;
+        }
+        return q >= 1000 ? `${(q / 1000).toString().replace(/\.?0+$/, "")} L` : `${q} ml`;
+      }
+
+      function getMixedPackEntries(item) {
+        const map = normalizePackMap(item, cartQty[item.id]);
+        return Object.keys(map)
+          .map((k) => Number(k))
+          .sort((a, b) => a - b)
+          .map((size) => ({
+            size,
+            count: map[size],
+            sizeLabel: formatSinglePackSize(item, size),
+            subtotal: calcItemPrice(item, size * map[size])
+          }));
+      }
+
+      function hasAnySelection(item) {
+        if (supportsMixedPacks(item)) {
+          return getMixedPackEntries(item).length > 0;
+        }
+        return (Number(cartQty[item.id]) || 0) > 0;
+      }
+
+      function formatQtyLabel(item, qty) {
+        if (supportsMixedPacks(item)) {
+          const entries = getMixedPackEntries(item);
+          if (entries.length === 0) return "";
+          return entries.map((e) => `${e.count} × ${e.sizeLabel}`).join(" + ");
+        }
+
+        const q = Math.max(0, Number(qty) || 0);
+        if (q <= 0) return "";
+
+        if (item.mode === "loose_100g" || item.mode === "pack_g") {
+          if (q >= 1000) {
+            const kg = q / 1000;
+            const kgStr = Number.isInteger(kg) ? String(kg) : kg.toFixed(2).replace(/\.?0+$/, "");
+            return `${kgStr} kg (${q}g)`;
+          }
+          return `${q} g`;
+        }
+
+        if (item.mode === "milk_l" || item.mode === "liquid_ml_l") {
+          if (q >= 1000) {
+            const l = q / 1000;
+            const lStr = Number.isInteger(l) ? String(l) : l.toFixed(2).replace(/\.?0+$/, "");
+            return `${lStr} L`;
+          }
+          return `${q} ml`;
+        }
+
+        if (item.mode === "egg_pcs") {
+          return `${q} முட்டை`;
+        }
+
+        return `${q} எண்ணம்`;
+      }
+
+      function calcItemPrice(item, qty) {
+        if (supportsMixedPacks(item) && qty === undefined) {
+          return getMixedPackEntries(item).reduce((sum, e) => sum + e.subtotal, 0);
+        }
+        const q = Math.max(0, Number(qty) || 0);
+        if (q <= 0) return 0;
+        return Math.round((q / item.rateBase) * item.rate);
+      }
+
+      function renderItemIcon(iconKey, categoryKey) {
+        const paths = ITEM_SVGS[iconKey] || ITEM_SVGS.milk;
+        const theme = CATEGORY_THEME[categoryKey] || CATEGORY_THEME.vegetables;
+        return `
+          <span class="w-10 h-10 rounded-xl border ${theme.iconBg} flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              ${paths}
+            </svg>
+          </span>
+        `;
+      }
+
+      function syncOrderWindowUI() {
+        const { isNormalOpenWindow, isEffectiveOpen } = getScheduleInfo();
+        placedOrderRecord = loadPlacedOrder();
+
+        if (isTestMode) {
+          toggleTestModeBtn.textContent = "டெஸ்ட் மோட்: ON";
+          toggleTestModeBtn.className = "text-[11px] sm:text-xs font-extrabold px-3 py-1.5 rounded-full border border-[#2A7B5B] bg-[#EBF8F1] hover:bg-[#D8F2E4] text-[#1C6145] transition shrink-0";
+        } else {
+          toggleTestModeBtn.textContent = "டெஸ்ட் மோட்: OFF (கட்-ஆஃப்)";
+          toggleTestModeBtn.className = "text-[11px] sm:text-xs font-extrabold px-3 py-1.5 rounded-full border border-[#C84B7A] bg-[#FCEAF2] hover:bg-[#F7D6E5] text-[#8E2452] transition shrink-0";
+        }
+
+        if (isEffectiveOpen) {
+          headerWindowBadge.textContent = isTestMode && !isNormalOpenWindow
+            ? "டெஸ்ட் திறப்பு • 12 PM – 12 AM"
+            : "திறந்துள்ளது • 12:00 AM வரை";
+          headerWindowBadge.className = "text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full border border-[#B8DEC9] bg-[#EBF8F1] text-[#1E6343] shrink-0";
+
+          windowStatusTitle.textContent = isTestMode && !isNormalOpenWindow
+            ? "டெஸ்ட் மோட் ON — கட்-ஆஃப் நேரத்திலும் ஆர்டர் & WhatsApp சோதிக்கலாம்"
+            : "ஆர்டர் & எடிட் திறந்துள்ளது (12:00 PM – 12:00 AM)";
+
+          windowStatusDesc.textContent = placedOrderRecord
+            ? `ஆர்டர் ${placedOrderRecord.orderId} பதிவு செய்யப்பட்டது (UNPAID). நள்ளிரவு 12:00 AM வரை மாற்றலாம் • கட்-ஆஃப்: 12:00 AM – 12:00 PM.`
+            : "TNHB கோவை காலை டெலிவரி (3:00 AM – 6:00 AM). ஆர்டர்/எடிட்: 12:00 PM – 12:00 AM • கட்-ஆஃப்: 12:00 AM – 12:00 PM.";
+
+          editPlacedOrderBtn.classList.toggle("hidden", !placedOrderRecord);
+          modalCutoffBanner.classList.add("hidden");
+          submitWhatsappBtn.disabled = false;
+        } else {
+          headerWindowBadge.textContent = "கட்-ஆஃப் (12 AM – 12 PM)";
+          headerWindowBadge.className = "text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full border border-[#F0C7D9] bg-[#FFF0F6] text-[#8E2452] shrink-0";
+
+          windowStatusTitle.textContent = "கட்-ஆஃப் நேரம் (12:00 AM – 12:00 PM)";
+          windowStatusDesc.textContent = "நள்ளிரவு 12:00 AM முதல் மதியம் 12:00 PM வரை கட்-ஆஃப் நேரம். சோதிக்க மேலே டெஸ்ட் மோடை ON செய்யலாம்.";
+
+          editPlacedOrderBtn.classList.add("hidden");
+          modalCutoffBanner.classList.remove("hidden");
+          submitWhatsappBtn.disabled = true;
+        }
+      }
+
+      function renderCategories() {
+        categoryBar.innerHTML = CATEGORIES.map((cat) => {
+          const isActive = cat.id === activeCategory;
+          const classes = isActive ? cat.pillActive : cat.pillIdle;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              data-category="${cat.id}"
+              class="shrink-0 px-3.5 py-2 rounded-full border text-xs sm:text-sm font-bold transition ${classes}"
+            >
+              ${escapeHtml(cat.label)}
+            </button>
+          `;
+        }).join("");
+
+        categoryBar.querySelectorAll("button[data-category]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.getAttribute("data-category");
+            renderCategories();
+            renderCatalog();
+          });
+        });
+      }
+
+      function getFilteredProducts() {
+        const q = searchTerm.trim().toLowerCase();
+        return PRODUCTS.filter((item) => {
+          const catMatch = activeCategory === "all" || item.category === activeCategory;
+          if (!catMatch) return false;
+          if (!q) return true;
+
+          const catObj = CATEGORIES.find((c) => c.id === item.category);
+          const catText = catObj ? catObj.label.toLowerCase() : "";
+          return (
+            item.name.toLowerCase().includes(q) ||
+            item.en.toLowerCase().includes(q) ||
+            catText.includes(q) ||
+            String(item.id) === q
+          );
+        });
+      }
+
+      function renderProductCard(item) {
+        const isMixed = supportsMixedPacks(item);
+        const selectedQty = isMixed ? 0 : (cartQty[item.id] || 0);
+        const isSelected = hasAnySelection(item);
+        const subtotal = isMixed ? calcItemPrice(item) : calcItemPrice(item, selectedQty);
+        const presets = getPresetsForProduct(item);
+        const theme = CATEGORY_THEME[item.category] || CATEGORY_THEME.vegetables;
+        const mixedEntries = isMixed ? getMixedPackEntries(item) : [];
+
+        const presetsHtml = presets.map((preset) => {
+          const matchedEntry = isMixed ? mixedEntries.find((e) => e.size === preset.qty) : null;
+          const isActive = isMixed ? Boolean(matchedEntry && matchedEntry.count > 0) : (selectedQty === preset.qty);
+          const btnClass = isActive
+            ? "bg-[#B83B6D] text-white border-[#B83B6D]"
+            : "bg-white text-[#3B2E42] border-[#E7D4E0] hover:border-[#B83B6D] hover:bg-[#FFF5F9]";
+          const badgeText = isMixed && matchedEntry
+            ? `${preset.label} (${matchedEntry.count})`
+            : preset.label;
+
+          return `
+            <button
+              type="button"
+              data-role="preset"
+              data-id="${item.id}"
+              data-qty="${preset.qty}"
+              class="px-2.5 py-1.5 rounded-lg border text-xs font-bold transition ${btnClass}"
+            >
+              ${escapeHtml(badgeText)}
+            </button>
+          `;
+        }).join("");
+
+        const mixedChipsHtml = isMixed && mixedEntries.length > 0
+          ? `
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              ${mixedEntries.map((entry) => `
+                <span class="inline-flex items-center gap-1 rounded-full border border-[#C9E8D8] bg-[#EFFAF4] px-2.5 py-1 text-[11px] font-bold text-[#1D5E41]">
+                  <span>${entry.count} × ${escapeHtml(entry.sizeLabel)} (₹${entry.subtotal})</span>
+                  <button
+                    type="button"
+                    data-role="pack-dec"
+                    data-id="${item.id}"
+                    data-size="${entry.size}"
+                    aria-label="${escapeHtml(entry.sizeLabel)} எண்ணிக்கையைக் குறை"
+                    class="w-4 h-4 rounded-full bg-white border border-[#B8DEC9] text-[#1D5E41] leading-none flex items-center justify-center hover:bg-[#FCEAF2]"
+                  >−</button>
+                  <button
+                    type="button"
+                    data-role="pack-inc"
+                    data-id="${item.id}"
+                    data-size="${entry.size}"
+                    aria-label="${escapeHtml(entry.sizeLabel)} எண்ணிக்கையைக் கூட்டு"
+                    class="w-4 h-4 rounded-full bg-[#2A7B5B] text-white leading-none flex items-center justify-center hover:bg-[#216449]"
+                  >+</button>
+                </span>
+              `).join("")}
+            </div>
+          `
+          : "";
+
+        const helperNote = isMixed
+          ? "பல அளவு பாக்கெட்டுகளை ஒரே ஆர்டரில் சேர்க்கலாம் (எ.கா: 1×250ml + 2×500ml)"
+          : item.mode === "loose_100g"
+            ? "100g முதல் எவ்வளவு வேண்டுமானாலும் சேர்க்கலாம்"
+            : `${item.rateUnitLabel} அடிப்படையில் தேர்வு செய்யலாம்`;
+
+        const defaultAddLabel = isMixed
+          ? (mixedEntries.length > 0 ? `${mixedEntries.length} வகை` : `சேர் (${formatSinglePackSize(item, item.defaultAdd)})`)
+          : (isSelected ? formatQtyLabel(item, selectedQty) : `சேர் (${formatQtyLabel(item, item.defaultAdd)})`);
+
+        return `
+          <article
+            data-card-id="${item.id}"
+            class="rounded-2xl border ${isSelected ? theme.ring : "border-[#EFE1EA] bg-white"} p-4 flex flex-col justify-between gap-3.5 shadow-2xs transition"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0">
+                ${renderItemIcon(item.icon, item.category)}
+                <div class="min-w-0 space-y-0.5">
+                  <p class="text-[11px] font-bold text-[#8E7B94]">#${item.id}</p>
+                  <h3 class="text-sm sm:text-base font-bold text-[#1F1A24] leading-snug">
+                    ${escapeHtml(item.name)} <span class="font-medium text-[#6B5B73]">(${escapeHtml(item.en)})</span>
+                  </h3>
+                </div>
+              </div>
+
+              <div class="text-right shrink-0">
+                <p class="text-sm sm:text-base font-extrabold text-[#8E2452]">₹${item.rate}</p>
+                <p class="text-[11px] font-medium text-[#7A6680]">/ ${escapeHtml(item.rateUnitLabel)}</p>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${presetsHtml}
+              </div>
+              ${mixedChipsHtml}
+            </div>
+
+            <div class="flex items-center justify-between gap-2.5 pt-3 border-t border-[#F4E8EF]">
+              <div class="min-w-0">
+                ${
+                  isSelected
+                    ? `<p class="text-xs font-extrabold text-[#1F6343]">
+                        ${escapeHtml(formatQtyLabel(item, selectedQty))} • ₹${subtotal}
+                      </p>`
+                    : `<p class="text-xs text-[#6B5B73]">
+                        ${escapeHtml(helperNote)}
+                      </p>`
+                }
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  data-role="sub"
+                  data-id="${item.id}"
+                  ${!isSelected ? "disabled" : ""}
+                  aria-label="${escapeHtml(item.name)} அளவைக் குறை"
+                  class="w-9 h-9 rounded-xl border border-[#E3CBD8] bg-white hover:bg-[#FFF2F8] disabled:opacity-35 text-[#1F1A24] font-extrabold text-base flex items-center justify-center transition"
+                >
+                  −
+                </button>
+
+                <button
+                  type="button"
+                  data-role="add-default"
+                  data-id="${item.id}"
+                  class="px-3 h-9 rounded-xl border ${isSelected ? "border-[#2A7B5B] bg-[#2A7B5B] text-white" : "border-[#B83B6D] bg-[#FFF5F9] text-[#8E2452] hover:bg-[#FCE6F0]"} text-xs font-extrabold transition"
+                >
+                  ${escapeHtml(defaultAddLabel)}
+                </button>
+
+                <button
+                  type="button"
+                  data-role="add-step"
+                  data-id="${item.id}"
+                  aria-label="${escapeHtml(item.name)} அளவைக் கூட்டு"
+                  class="w-9 h-9 rounded-xl bg-[#B83B6D] hover:bg-[#9E2E5C] text-white font-extrabold text-base flex items-center justify-center transition"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderCatalog() {
+        const items = getFilteredProducts();
+
+        clearSearchBtn.classList.toggle("hidden", searchTerm.trim() === "");
+        const hasFilter = activeCategory !== "all" || searchTerm.trim() !== "";
+        resetFiltersBtn.classList.toggle("hidden", !hasFilter);
+
+        productCountLabel.textContent = hasFilter
+          ? `${items.length} பொருட்கள் பொருந்துகின்றன`
+          : `மொத்தம் ${items.length} பொருட்கள்`;
+
+        if (items.length === 0) {
+          catalogContainer.innerHTML = "";
+          emptyCatalogState.classList.remove("hidden");
+          return;
+        }
+
+        emptyCatalogState.classList.add("hidden");
+
+        const groups = [];
+        const groupMap = new Map();
+        for (const item of items) {
+          if (!groupMap.has(item.category)) {
+            const catMeta = CATEGORIES.find((c) => c.id === item.category);
+            const grp = {
+              id: item.category,
+              title: catMeta ? catMeta.label : item.category,
+              items: []
+            };
+            groupMap.set(item.category, grp);
+            groups.push(grp);
+          }
+          groupMap.get(item.category).items.push(item);
+        }
+
+        catalogContainer.innerHTML = groups.map((group) => `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-[#F2E3EC] pb-2">
+              <h2 class="text-sm sm:text-base font-extrabold text-[#1F1A24]">
+                ${escapeHtml(group.title)}
+              </h2>
+              <span class="text-xs font-semibold text-[#7A6680]">${group.items.length} பொருட்கள்</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${group.items.map((item) => renderProductCard(item)).join("")}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function refreshProductCard(item) {
+        const cardEl = catalogContainer.querySelector(`article[data-card-id="${item.id}"]`);
+        if (cardEl) {
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = renderProductCard(item).trim();
+          if (wrapper.firstElementChild) {
+            cardEl.replaceWith(wrapper.firstElementChild);
+          }
+        }
+        updateOrderSummary();
+      }
+
+      function adjustPackCount(productId, packSize, delta) {
+        const item = PRODUCTS.find((p) => p.id === productId);
+        if (!item) return;
+
+        const map = normalizePackMap(item, cartQty[productId]);
+        const currentCount = map[packSize] || 0;
+        const nextCount = Math.max(0, Math.min(200, currentCount + delta));
+
+        if (nextCount <= 0) {
+          delete map[packSize];
+        } else {
+          map[packSize] = nextCount;
+        }
+
+        if (Object.keys(map).length === 0) {
+          delete cartQty[productId];
+        } else {
+          cartQty[productId] = map;
+        }
+
+        refreshProductCard(item);
+      }
+
+      function setProductQty(productId, nextQty) {
+        const item = PRODUCTS.find((p) => p.id === productId);
+        if (!item) return;
+
+        const cleanQty = Math.max(0, Math.min(250000, Math.round(Number(nextQty) || 0)));
+        if (cleanQty <= 0) {
+          delete cartQty[productId];
+        } else {
+          cartQty[productId] = cleanQty;
+        }
+
+        refreshProductCard(item);
+      }
+
+      catalogContainer.addEventListener("click", (event) => {
+        const btn = event.target.closest("button[data-role]");
+        if (!btn || !catalogContainer.contains(btn)) return;
+
+        const id = Number(btn.getAttribute("data-id"));
+        const role = btn.getAttribute("data-role");
+        const item = PRODUCTS.find((p) => p.id === id);
+        if (!item) return;
+
+        if (supportsMixedPacks(item)) {
+          const presets = getPresetsForProduct(item);
+          const defaultPackSize = presets[0] ? presets[0].qty : item.defaultAdd;
+          const entries = getMixedPackEntries(item);
+
+          if (role === "preset") {
+            const packSize = Number(btn.getAttribute("data-qty")) || defaultPackSize;
+            adjustPackCount(id, packSize, 1);
+          } else if (role === "pack-inc") {
+            const packSize = Number(btn.getAttribute("data-size")) || defaultPackSize;
+            adjustPackCount(id, packSize, 1);
+          } else if (role === "pack-dec") {
+            const packSize = Number(btn.getAttribute("data-size")) || defaultPackSize;
+            adjustPackCount(id, packSize, -1);
+          } else if (role === "add-default" || role === "add-step") {
+            const targetSize = entries.length > 0 ? entries[entries.length - 1].size : defaultPackSize;
+            adjustPackCount(id, targetSize, 1);
+          } else if (role === "sub") {
+            if (entries.length > 0) {
+              const lastEntry = entries[entries.length - 1];
+              adjustPackCount(id, lastEntry.size, -1);
+            }
+          }
+          return;
+        }
+
+        const current = cartQty[id] || 0;
+
+        if (role === "preset") {
+          const presetQty = Number(btn.getAttribute("data-qty")) || item.defaultAdd;
+          setProductQty(id, current === presetQty ? 0 : presetQty);
+        } else if (role === "add-default") {
+          setProductQty(id, current === 0 ? item.defaultAdd : current + item.step);
+        } else if (role === "add-step") {
+          setProductQty(id, current + item.step);
+        } else if (role === "sub") {
+          if (item.mode === "egg_pcs" && current > 6 && current % 6 === 0) {
+            setProductQty(id, current - 6);
+          } else {
+            setProductQty(id, Math.max(0, current - item.step));
+          }
+        }
+      });
+
+      function getCartSnapshot() {
+        const lines = [];
+        let totalAmount = 0;
+
+        for (const item of PRODUCTS) {
+          if (supportsMixedPacks(item)) {
+            const entries = getMixedPackEntries(item);
+            if (entries.length > 0) {
+              const subtotal = entries.reduce((sum, e) => sum + e.subtotal, 0);
+              const totalMlOrGrams = entries.reduce((sum, e) => sum + (e.size * e.count), 0);
+              const qtyLabel = entries.map((e) => `${e.count} × ${e.sizeLabel}`).join(" + ");
+              totalAmount += subtotal;
+              lines.push({
+                id: item.id,
+                name: item.name,
+                en: item.en,
+                qty: totalMlOrGrams,
+                packs: entries.map((e) => ({ size: e.size, count: e.count, label: e.sizeLabel })),
+                qtyLabel,
+                rateLabel: `₹${item.rate}/${item.rateUnitLabel}`,
+                subtotal
+              });
+            }
+            continue;
+          }
+
+          const qty = cartQty[item.id] || 0;
+          if (qty > 0) {
+            const subtotal = calcItemPrice(item, qty);
+            totalAmount += subtotal;
+            lines.push({
+              id: item.id,
+              name: item.name,
+              en: item.en,
+              qty,
+              qtyLabel: formatQtyLabel(item, qty),
+              rateLabel: `₹${item.rate}/${item.rateUnitLabel}`,
+              subtotal
+            });
+          }
+        }
+
+        return { lines, itemCount: lines.length, totalAmount };
+      }
+
+      function updateOrderSummary() {
+        const { itemCount, totalAmount } = getCartSnapshot();
+        floatingItemCount.textContent = String(itemCount);
+        floatingTotalAmount.textContent = String(totalAmount);
+
+        if (!orderModal.classList.contains("hidden")) {
+          renderReceipt();
+        }
+      }
+
+      function showFeedback(message, isError = false) {
+        modalFeedback.textContent = message;
+        modalFeedback.classList.remove("hidden");
+        modalFeedback.className = isError
+          ? "rounded-xl border border-[#B8364A] bg-[#FFF0F3] px-4 py-3 text-xs sm:text-sm font-bold text-[#8F2435] no-print"
+          : "rounded-xl border border-[#77C39B] bg-[#EBF8F1] px-4 py-3 text-xs sm:text-sm font-bold text-[#1E6343] no-print";
+      }
+
+      function hideFeedback() {
+        modalFeedback.classList.add("hidden");
+      }
+
+      function renderReceipt() {
+        const { lines, totalAmount } = getCartSnapshot();
+        const now = new Date();
+
+        receiptOrderId.textContent = activeOrderId;
+        receiptTimestamp.textContent = now.toLocaleString("ta-IN", {
+          day: "2-digit",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+        const block = inputBlock.value.trim();
+        const flat = inputFlat.value.trim();
+        const name = inputName.value.trim();
+        const phone = inputPhone.value.trim();
+
+        receiptAddress.textContent = (block || flat)
+          ? `${block}${block && flat ? " - " : ""}${flat}`
+          : "குறிப்பிடப்படவில்லை";
+
+        receiptResident.textContent = (name || phone)
+          ? `${name || "வாடிக்கையாளர்"}${phone ? ` (${phone})` : ""}`
+          : "குறிப்பிடப்படவில்லை";
+
+        if (lines.length === 0) {
+          receiptItemsContainer.innerHTML = `<p class="py-3 text-center text-[#8E7B94]">பொருட்கள் எதுவும் தேர்ந்தெடுக்கப்படவில்லை.</p>`;
+        } else {
+          receiptItemsContainer.innerHTML = lines.map((line, idx) => `
+            <div class="py-2 flex items-start justify-between gap-3 text-xs">
+              <div class="min-w-0">
+                <p class="font-bold text-[#1F1A24]">${idx + 1}. ${escapeHtml(line.name)} <span class="font-normal text-[#6B5B73]">(${escapeHtml(line.en)})</span></p>
+                <p class="text-[11px] text-[#6B5B73]">அளவு: ${escapeHtml(line.qtyLabel)} • ${escapeHtml(line.rateLabel)}</p>
+              </div>
+              <p class="font-extrabold text-[#8E2452] shrink-0">₹${line.subtotal}</p>
+            </div>
+          `).join("");
+        }
+
+        receiptTotalAmount.textContent = String(totalAmount);
+        modalSubtitle.textContent = isEditingPlacedOrder
+          ? `ஆர்டர் மாற்றம் (${activeOrderId}) • Payment Status: UNPAID • 12:00 AM வரை`
+          : "Payment Status: UNPAID • 12:00 PM – 12:00 AM";
+      }
+
+      function startEditingPlacedOrder() {
+        const { isEffectiveOpen } = getScheduleInfo();
+        placedOrderRecord = loadPlacedOrder();
+
+        if (!isEffectiveOpen) {
+          showFeedback("கட்-ஆஃப் நேரத்தில் (12:00 AM – 12:00 PM) ஆர்டரை மாற்ற முடியாது.", true);
+          openModal();
+          return;
+        }
+        if (!placedOrderRecord) return;
+
+        Object.keys(cartQty).forEach((k) => delete cartQty[k]);
+        for (const entry of placedOrderRecord.items || []) {
+          const prod = PRODUCTS.find((p) => p.id === entry.id);
+          if (!prod) continue;
+          if (supportsMixedPacks(prod) && Array.isArray(entry.packs) && entry.packs.length > 0) {
+            const restoredMap = {};
+            for (const pk of entry.packs) {
+              const sz = Number(pk.size);
+              const cnt = Number(pk.count);
+              if (sz > 0 && cnt > 0) restoredMap[sz] = cnt;
+            }
+            if (Object.keys(restoredMap).length > 0) {
+              cartQty[prod.id] = restoredMap;
+            }
+          } else if (entry.qty > 0) {
+            cartQty[prod.id] = entry.qty;
+          }
+        }
+
+        activeOrderId = placedOrderRecord.orderId;
+        isEditingPlacedOrder = true;
+
+        inputName.value = placedOrderRecord.customer?.name || "";
+        inputPhone.value = placedOrderRecord.customer?.phone || "";
+        inputBlock.value = placedOrderRecord.customer?.block || "";
+        inputFlat.value = placedOrderRecord.customer?.flat || "";
+
+        renderCatalog();
+        updateOrderSummary();
+        openModal();
+        showFeedback(`ஆர்டர் ${activeOrderId} (UNPAID) மாற்ற தயாராக உள்ளது. இரவு 12:00 AM-க்குள் அனுப்பவும்.`, false);
+      }
+
+      async function syncOrderToGoogleSheet(payload) {
+        if (!CONFIG.GOOGLE_SHEET_SYNC_URL || !CONFIG.GOOGLE_SHEET_SYNC_URL.trim()) {
+          return;
+        }
+        try {
+          await fetch(CONFIG.GOOGLE_SHEET_SYNC_URL.trim(), {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+        } catch (_err) {
+          // Non-blocking fallback
+        }
+      }
+
+      function handleWhatsAppSubmit() {
+        const { isEffectiveOpen, cycleKey } = getScheduleInfo();
+        if (!isEffectiveOpen) {
+          showFeedback("தற்போது கட்-ஆஃப் நேரம் (12:00 AM – 12:00 PM). சோதிக்க டெஸ்ட் மோடை ON செய்யவும்.", true);
+          return;
+        }
+
+        const { lines, totalAmount } = getCartSnapshot();
+        if (lines.length === 0) {
+          showFeedback("குறைந்தபட்சம் ஒரு பொருளைத் தேர்ந்தெடுக்கவும்.", true);
+          return;
+        }
+
+        const name = inputName.value.trim();
+        const phone = inputPhone.value.replace(/\D/g, "");
+        const block = inputBlock.value.trim();
+        const flat = inputFlat.value.trim();
+
+        if (!name) {
+          showFeedback("உங்கள் பெயரை உள்ளிடவும்.", true);
+          inputName.focus();
+          return;
+        }
+
+        if (!flat && !block) {
+          showFeedback("வீட்டு / பிளாட் எண்ணை உள்ளிடவும்.", true);
+          inputFlat.focus();
+          return;
+        }
+
+        const addressText = (block && flat) ? `${block} - ${flat}` : (flat || block);
+        const orderTag = isEditingPlacedOrder ? "UPDATED ORDER" : "NEW ORDER";
+        const itemLines = lines.map(
+          (l, i) => `${i + 1}. ${l.name} (${l.en}) - ${l.qtyLabel} = ₹${l.subtotal}`
+        );
+
+        const messageText = [
+          `*Raizz 0 — ${orderTag} (${activeOrderId})*`,
+          `டெலிவரி: TNHB கோவை காலை (3:00 AM – 6:00 AM)`,
+          ``,
+          `பெயர்: ${name}`,
+          `வீட்டு / பிளாட் எண்: ${addressText}`,
+          ...(phone ? [`மொபைல்: ${phone}`] : []),
+          `Payment Status: UNPAID`,
+          ``,
+          `பொருட்கள்:`,
+          ...itemLines,
+          ``,
+          `மொத்தத் தொகை: ₹${totalAmount}`,
+          `Payment Status: UNPAID`
+        ].join("\n");
+
+        const record = {
+          orderId: activeOrderId,
+          cycleKey,
+          paymentStatus: "UNPAID",
+          updatedAt: new Date().toISOString(),
+          customer: { name, phone, block, flat },
+          items: lines,
+          totalAmount
+        };
+        savePlacedOrder(record);
+        isEditingPlacedOrder = false;
+
+        syncOrderToGoogleSheet({ action: orderTag, ...record });
+        syncOrderWindowUI();
+        renderReceipt();
+
+        const sellerPhone = CONFIG.SELLER_WHATSAPP_NUMBER.replace(/\D/g, "");
+        const waUrl = `https://wa.me/${sellerPhone}?text=${encodeURIComponent(messageText)}`;
+        showFeedback("ஆர்டர் (UNPAID) சேமிக்கப்பட்டது. WhatsApp திறக்கிறது...", false);
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      }
+
+      function handlePrintReceipt() {
+        const { lines } = getCartSnapshot();
+        if (lines.length === 0) {
+          showFeedback("பில் பிரிண்ட் எடுக்க குறைந்தபட்சம் ஒரு பொருளைத் தேர்ந்தெடுக்கவும்.", true);
+          return;
+        }
+        hideFeedback();
+        renderReceipt();
+        window.print();
+      }
+
+      function openModal() {
+        hideFeedback();
+        syncOrderWindowUI();
+        renderReceipt();
+        orderModal.classList.remove("hidden");
+      }
+
+      function closeModal() {
+        orderModal.classList.add("hidden");
+      }
+
+      function resetFilters() {
+        activeCategory = "all";
+        searchTerm = "";
+        searchInput.value = "";
+        renderCategories();
+        renderCatalog();
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      toggleTestModeBtn.addEventListener("click", () => {
+        isTestMode = !isTestMode;
+        syncOrderWindowUI();
+        if (!orderModal.classList.contains("hidden")) {
+          hideFeedback();
+          renderReceipt();
+        }
+      });
+
+      brandLogoImg.addEventListener("load", () => {
+        if (brandLogoImg.naturalWidth > 0) {
+          brandLogoImg.classList.remove("hidden");
+          brandLogoFallback.classList.add("hidden");
+        }
+      });
+      brandLogoImg.addEventListener("error", () => {
+        brandLogoImg.classList.add("hidden");
+        brandLogoFallback.classList.remove("hidden");
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        searchTerm = e.target.value;
+        renderCatalog();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchTerm = "";
+        searchInput.value = "";
+        searchInput.focus();
+        renderCatalog();
+      });
+
+      resetFiltersBtn.addEventListener("click", resetFilters);
+      emptyResetBtn.addEventListener("click", resetFilters);
+      editPlacedOrderBtn.addEventListener("click", startEditingPlacedOrder);
+      floatingOrderBtn.addEventListener("click", openModal);
+      closeModalBtn.addEventListener("click", closeModal);
+
+      orderModal.addEventListener("click", (e) => {
+        if (e.target === orderModal) {
+          closeModal();
+        }
+      });
+
+      [inputName, inputPhone, inputBlock, inputFlat].forEach((field) => {
+        field.addEventListener("input", () => {
+          hideFeedback();
+          renderReceipt();
+        });
+      });
+
+      submitWhatsappBtn.addEventListener("click", handleWhatsAppSubmit);
+      printBillBtn.addEventListener("click", handlePrintReceipt);
+
+      clearCartBtn.addEventListener("click", () => {
+        Object.keys(cartQty).forEach((k) => delete cartQty[k]);
+        isEditingPlacedOrder = false;
+        activeOrderId = placedOrderRecord ? placedOrderRecord.orderId : generateOrderId();
+        hideFeedback();
+        renderCatalog();
+        updateOrderSummary();
+      });
+
+      setInterval(() => {
+        syncOrderWindowUI();
+      }, 30000);
+
+      renderCategories();
+      syncOrderWindowUI();
+      renderCatalog();
+      updateOrderSummary();
+    })();
+  </script>
+</body>
+</html>
